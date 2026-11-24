@@ -1,0 +1,14 @@
+# Node
+node_modules/
+
+# Collector build output
+collector/dist/
+collector/build/out/
+collector/release/
+*.tsbuildinfo
+
+# macOS
+.DS_Store
+
+# Local settings — never commit a real one
+ludus.properties
