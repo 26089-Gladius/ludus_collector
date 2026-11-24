@@ -199,8 +199,17 @@ npm run build      # compile
 npm run package    # make the installer, written to collector/release/
 ```
 
-On Windows, `collector/package-windows.ps1` copies the source to a local folder, builds
-and packages it, and copies the installer back.
+On Windows, run `collector/package-windows.ps1` instead of `npm run package`:
+
+```powershell
+cd collector
+powershell -ExecutionPolicy Bypass -File .\package-windows.ps1
+```
+
+It builds in a local folder on `C:` (npm and the native `better-sqlite3` build do not
+cope with a network drive, and packaging needs administrator rights for symlinks), then
+copies the finished `.exe` back into `collector\release\`. It will prompt for elevation
+part way through.
 
 ---
 

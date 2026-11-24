@@ -1,17 +1,23 @@
 # package-windows.ps1
-# Copies the collector source from the network drive, builds and packages as admin,
-# then copies the installer back to the network drive as the current user.
+# Builds the Windows installer for Ludus Collector.
+#
+#   cd collector
+#   powershell -ExecutionPolicy Bypass -File .\package-windows.ps1
+#
+# The build runs in a local folder on C: rather than where the repo sits:
+# npm and the native better-sqlite3 build misbehave on a network drive, and the
+# packaging step needs administrator rights for symlinks. The finished .exe is
+# copied back into collector\release\ when it is done.
 
 $ErrorActionPreference = "Stop"
 
-$SourceBase        = "Z:\development\Ludus"
-$SourceCollector   = "$SourceBase\collector"
-$SourceDownloads   = "$SourceBase\server\downloads"
-$LocalWorkDir      = "C:\collector"
+$SourceCollector   = $PSScriptRoot                      # this script's own folder
+$OutputDir         = Join-Path $PSScriptRoot "release"
+$LocalWorkDir      = "C:\ludus-collector-build"
 $LogFile           = "$LocalWorkDir\build.log"
 
-# --- Step 1: Copy source from network drive (standard user) ---
-Write-Host "=== Step 1: Copying source from network drive ===" -ForegroundColor Cyan
+# --- Step 1: Copy the source to a local working folder (standard user) ---
+Write-Host "=== Step 1: Copying source to $LocalWorkDir ===" -ForegroundColor Cyan
 
 if (Test-Path $LocalWorkDir) {
     Write-Host "Removing existing local work directory..."
@@ -20,7 +26,7 @@ if (Test-Path $LocalWorkDir) {
 
 New-Item -ItemType Directory -Path $LocalWorkDir -Force | Out-Null
 Write-Host "Copying $SourceCollector -> $LocalWorkDir ..."
-Copy-Item -Recurse -Path "$SourceCollector\*" -Destination $LocalWorkDir -Exclude "node_modules"
+Copy-Item -Recurse -Path "$SourceCollector\*" -Destination $LocalWorkDir -Exclude @("node_modules", "release", "dist")
 Write-Host "Copy complete." -ForegroundColor Green
 
 # --- Step 2: Build and package as Administrator ---
@@ -69,9 +75,9 @@ if ($proc.ExitCode -ne 0) {
 
 Write-Host "Elevated build completed successfully." -ForegroundColor Green
 
-# --- Step 3: Copy installer back to network drive (standard user) ---
+# --- Step 3: Copy the installer back into the repo (standard user) ---
 Write-Host ""
-Write-Host "=== Step 3: Copying installer to network drive ===" -ForegroundColor Cyan
+Write-Host "=== Step 3: Copying the installer to $OutputDir ===" -ForegroundColor Cyan
 
 $releaseDir = "$LocalWorkDir\release"
 $exeFile    = Get-ChildItem -Path $releaseDir -Filter "*.exe" | Select-Object -First 1
@@ -81,11 +87,14 @@ if (-not $exeFile) {
     exit 1
 }
 
-if (-not (Test-Path $SourceDownloads)) {
-    New-Item -ItemType Directory -Path $SourceDownloads -Force | Out-Null
+if (-not (Test-Path $OutputDir)) {
+    New-Item -ItemType Directory -Path $OutputDir -Force | Out-Null
 }
 
-$destPath = Join-Path $SourceDownloads $exeFile.Name
+$destPath = Join-Path $OutputDir $exeFile.Name
 Write-Host "Copying $($exeFile.FullName) -> $destPath ..."
 Copy-Item -Path $exeFile.FullName -Destination $destPath -Force
-Write-Host "Done! Installer copied to $destPath" -ForegroundColor Green
+Write-Host ""
+Write-Host "Done. The installer is at:" -ForegroundColor Green
+Write-Host "  $destPath" -ForegroundColor Green
+Write-Host "Attach it to the GitHub release, or hand it over as it is." -ForegroundColor Green
