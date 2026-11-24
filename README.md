@@ -6,7 +6,7 @@
 
 ### Practice telemetry for FTC robots
 
-**Built and used by <a href="#"><strong>GLADIUS &nbsp;&bull;&nbsp; FTC TEAM 26089</strong></a>**
+### **GLADIUS** &nbsp;&bull;&nbsp; **FTC TEAM 26089**
 
 <br>
 
