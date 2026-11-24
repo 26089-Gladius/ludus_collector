@@ -49,6 +49,18 @@ Press **Triangle** on gamepad 1 during INIT. The robot finds your laptop on the 
 
 ---
 
+## Download
+
+Installers live on the **[Releases page](https://github.com/factionfour/Ludus-Collector/releases/latest)** — GitHub will not take a file this size inside the repo itself, so that is where they are.
+
+| | |
+|---|---|
+| **macOS, Apple silicon** (M1 and later) | `Ludus Collector-1.2.0-arm64.dmg` |
+| **macOS, Intel** | `Ludus Collector-1.2.0.dmg` |
+| **Windows** | build it from `collector/` — see [COLLECTOR.md](docs/COLLECTOR.md#building-the-collector) |
+
+---
+
 ## Start here
 
 | | |
