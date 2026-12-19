@@ -105,6 +105,10 @@ robot/
   example/
     LudusExampleTeleOp.java   the smallest opmode that records a run
 
+collector/              the laptop app (Electron + React + TypeScript)
+  src/main/            finding robots, the TCP server, the run database, Save As
+  src/renderer/        the window: run list, live log, run details
+
 docs/
   ROBOT.md             step by step, on the robot
   COLLECTOR.md         step by step, on the laptop
@@ -115,9 +119,18 @@ tools/
   how-it-works-svg.py  regenerates that diagram
 ```
 
-The Collector app itself is distributed as an installer on the
-[Releases page](https://github.com/26089-Gladius/ludus_collector/releases/latest) —
-its source is not part of this repo.
+Most teams only need the installer from the
+[Releases page](https://github.com/26089-Gladius/ludus_collector/releases/latest).
+To build the Collector yourself:
+
+```bash
+cd collector
+npm install
+npm run dev        # run it from source
+npm run package    # build an installer into collector/release/
+```
+
+A Mac builds the `.dmg`. The Windows installer is built by the **Build Windows installer** action in this repo, because its SQLite module can't be built for Windows from a Mac.
 
 ---
 

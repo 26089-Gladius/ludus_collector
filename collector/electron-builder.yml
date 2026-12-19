@@ -1,0 +1,8 @@
+appId: com.ludus.collector
+productName: Ludus Collector
+directories:
+  output: release
+mac:
+  target: dmg
+win:
+  target: nsis

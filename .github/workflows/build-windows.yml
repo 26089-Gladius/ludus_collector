@@ -1,0 +1,55 @@
+name: Build Windows installer
+
+# Builds "Ludus Collector Setup <version>.exe" on a Windows runner, because
+# the native better-sqlite3 module cannot be cross-compiled from macOS.
+#
+# The installer is kept as a build artifact; download it with
+#
+#   gh workflow run build-windows.yml
+#   gh run download <run-id> -n ludus-collector-windows
+#
+# and attach it to the release here. The macOS .dmg files are built on a Mac
+# with `npm run package` in collector/.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: collector/package-lock.json
+
+      - name: Install dependencies
+        working-directory: collector
+        run: npm ci
+
+      - name: Build
+        working-directory: collector
+        run: npm run build
+
+      - name: Package
+        working-directory: collector
+        # Unsigned: Windows SmartScreen will warn on first run. Signing needs a
+        # certificate, which would go in repository secrets.
+        run: npm run package
+
+      - name: Show what was produced
+        working-directory: collector
+        run: Get-ChildItem release -Filter *.exe | Select-Object Name, Length
+        shell: pwsh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ludus-collector-windows
+          path: collector/release/*.exe
+          if-no-files-found: error

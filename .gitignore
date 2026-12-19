@@ -3,3 +3,7 @@ ludus.properties
 
 # macOS
 .DS_Store
+collector/node_modules/
+collector/dist/
+collector/release/
+collector/*.tsbuildinfo
