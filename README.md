@@ -51,7 +51,7 @@ Press **Triangle** on gamepad 1 during INIT. The robot finds your laptop on the 
 
 ## Download
 
-Installers live on the **[Releases page](https://github.com/factionfour/Ludus-Collector/releases/latest)** — GitHub will not take a file this size inside the repo itself, so that is where they are.
+Installers live on the **[Releases page](https://github.com/26089-Gladius/ludus_collector/releases/latest)** — GitHub will not take a file this size inside the repo itself, so that is where they are.
 
 | | |
 |---|---|
@@ -120,7 +120,7 @@ docs/
 ```
 
 The Collector app itself is distributed as an installer on the
-[Releases page](https://github.com/factionfour/Ludus-Collector/releases/latest) —
+[Releases page](https://github.com/26089-Gladius/ludus_collector/releases/latest) —
 its source is not part of this repo.
 
 ---
