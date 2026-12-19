@@ -109,6 +109,10 @@ docs/
   ROBOT.md             step by step, on the robot
   COLLECTOR.md         step by step, on the laptop
   ludus.properties.example
+  img/how-it-works.svg the animated diagram above
+
+tools/
+  how-it-works-svg.py  regenerates that diagram
 ```
 
 The Collector app itself is distributed as an installer on the
