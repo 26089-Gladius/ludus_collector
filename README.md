@@ -29,17 +29,9 @@ Your robot already knows everything: where it thinks it is, what the shooter is 
 
 Press **Triangle** on gamepad 1 during INIT. The robot finds your laptop on the robot WiFi, and from START every control loop is streamed across and written down — channels, events, and named segments of an auto. Stop the opmode and the run is sitting in a list, ready to read, save, or compare.
 
-```
-   ROBOT                        LAPTOP
-   ┌──────────────┐             ┌────────────────────┐
-   │ LudusLogger  │  UDP 8091   │  Ludus Collector   │
-   │ LudusLink    │ ──find────▶ │  (this repo)       │
-   │              │ ◀──here──── │                    │
-   │ your opmode  │  TCP 8080   │  run list + log    │
-   │  .flush()    │ ══frames══▶ │  Save As... → JSON │
-   └──────────────┘             └────────────────────┘
-        no internet, no server, nothing to sign up for
-```
+<p align="center">
+  <img src="docs/img/how-it-works.svg" width="100%" alt="How a Ludus run works: in INIT the driver presses Triangle; the robot finds the laptop over the robot WiFi (UDP 8091) and the Collector answers and goes green; from START every loop is streamed over TCP 8080 as channels, events and segments; at STOP the run is kept, and Save As writes one .ludus.json file. No internet, no server.">
+</p>
 
 ## What this is not
 
